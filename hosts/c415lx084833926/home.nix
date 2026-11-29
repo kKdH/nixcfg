@@ -221,10 +221,10 @@
   freecad = {
     enable = true;
     weekly = true;
-    tag = "weekly-2026.11.11";
+    tag = "weekly-2026.11.25";
     version = "27.1.0";
     # Update hash: nix run nixpkgs#nix-prefetch-github -- --fetch-submodules FreeCAD FreeCAD --rev <tag>
-    srcHash = "sha256-PO1bA1W5D4OPrEMdNaPkyNflKXZcP1V6oJGTbiuJWxA=";
+    srcHash = "sha256-rMehX6R+r6+TaDyZfotOR+RWLLZq7t5YfyW3j/LfAb4=";
   };
 
   kicad.enable = true;
