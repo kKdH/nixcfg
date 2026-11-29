@@ -229,21 +229,24 @@
     defaultVmOptions = {
       minMemory = 4096;
       maxMemory = 16384;
+      extraOptions = [
+        "-Dide.browser.jcef.gpu.disable=true"
+      ];
     };
     rustRover = {
       enable = true;
-      version = "2026.3.1";
-      checksum = "317057983733b08630d8b705699ae009a23b6b8213acdf7075b1112598fd8b0c";
+      version = "2026.3.1.1";
+      checksum = "fdc47941292bcda56ff6e1f165ae1f8bab70b3e34803d3a0e9ab144a15216ad6";
     };
     intellij = {
       enable = true;
-      version = "2026.3";
-      checksum = "6a53ff71f4a06add4c97edc4efe86c83119ff82e5b5e9f1db62fc95995bd6b25";
+      version = "2026.3.0.1";
+      checksum = "def869cc0109273f5a144ac669c739029e9bd5178d137213b8d15298c0055858";
     };
     pycharm = {
       enable = true;
-      version = "2026.3";
-      checksum = "70d448ee1aa2a60234a6135b7ef9af6403fb691c26446113d587ccee06f6b813";
+      version = "2026.3.0.2";
+      checksum = "83f64231ac3032a4526a810aead197e87976e09558471bf9c940a1b8a6bab4bc";
     };
   };
 
