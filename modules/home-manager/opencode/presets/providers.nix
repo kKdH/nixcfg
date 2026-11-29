@@ -105,6 +105,61 @@
       };
     };
   };
+  aigw = {
+    sdk = "aisdk:@ai-sdk/openai-compatible";
+    displayName = "AI Gateway";
+    settings = {
+    };
+    models = {
+      "gemini-4-argon" = {
+        displayName = "Gemini 4 Argon";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 1.90;
+          output = 9.48;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };
+      "gemini-4-neon" = {
+        displayName = "Gemini 4 Neon";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 2.84;
+          output = 14.22;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };
+      "gemini-4-hydrogen" = {
+        displayName = "Gemini 4 Hydrogen";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 1.42;
+          output = 7.11;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };    };
+  };
   nx-anthropic-bedrock = {
     sdk = "aisdk:@ai-sdk/amazon-bedrock";
     displayName = "Anthropic (NX Bedrock)";
@@ -256,7 +311,23 @@
           output = 10.00;
         };
         limit = {
-          context = 1000000;
+          context = 1048576;
+          output = 65536;
+        };
+      };
+      "gemini-4-neon" = {
+        displayName = "Gemini 4 Neon";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 2.00;
+          output = 10.00;
+        };
+        limit = {
+          context = 1048576;
           output = 65536;
         };
       };
@@ -272,7 +343,7 @@
           output = 3.75;
         };
         limit = {
-          context =  1048576;
+          context = 1048576;
           output = 65536;
         };
       };

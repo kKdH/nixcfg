@@ -41,12 +41,16 @@
       nxAnthropicVertexBaseUrl = {};
       nxGoogleApiKey = {};
       nxGoogleBaseUrl = {};
+      nxGoogleApiKey2 = {};
+      nxGoogleBaseUrl2 = {};
       nxMoonshotApiKey = {};
       nxMoonshotBaseUrl = {};
       nxOpenAiApiKey = {};
       nxOpenAiBaseUrl = {};
       nxZhipuApiKey = {};
       nxZhipuBaseUrl = {};
+      aiGwApiKey = {};
+      aiGwBaseUrl = {};
       ghMcpToken = {};
     };
   };
@@ -176,6 +180,10 @@
         api.url = "{file:${config.sops.secrets.moonshotBaseUrl.path}}";
         api.key = "{file:${config.sops.secrets.moonshotApiKey.path}}";
       };
+      aigw = opencode.presets.providers.aigw // {
+        api.url = "{file:${config.sops.secrets.aiGwBaseUrl.path}}";
+        api.key = "{file:${config.sops.secrets.aiGwApiKey.path}}";
+      };
       nx-anthropic-bedrock = opencode.presets.providers.nx-anthropic-bedrock // {
         api.url = "{file:${config.sops.secrets.nxAnthropicBedrockBaseUrl.path}}";
         api.key = "{file:${config.sops.secrets.nxAnthropicBedrockApiKey.path}}";
@@ -183,10 +191,6 @@
       nx-anthropic-vertex = opencode.presets.providers.nx-anthropic-vertex // {
         api.url = "{file:${config.sops.secrets.nxAnthropicVertexBaseUrl.path}}";
         settings.accessToken = "{file:${config.sops.secrets.nxAnthropicVertexApiKey.path}}";
-      };
-      nx-google = opencode.presets.providers.nx-google // {
-        api.url = "{file:${config.sops.secrets.nxGoogleBaseUrl.path}}";
-        api.key = "{file:${config.sops.secrets.nxGoogleApiKey.path}}";
       };
       nx-moonshot = opencode.presets.providers.nx-moonshot // {
         api.url = "{file:${config.sops.secrets.nxMoonshotBaseUrl.path}}";
