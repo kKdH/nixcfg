@@ -158,7 +158,88 @@
           context = 1048576;
           output = 65536;
         };
-      };    };
+      };
+      "gpt-6-luna" = {
+        displayName = "GPT 6 Luna";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "pdf"];
+          output = ["text"];
+        };
+        cost = {
+          input = 0.10;
+          output = 0.52;
+          cache = {
+            read = 0.01;
+            write = 0.13;
+          };
+        };
+        limit = {
+          context = 1050000;
+          output = 128000;
+        };
+      };
+      "gpt-6.1-terra" = {
+        displayName = "GPT 6.1 Terra";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "pdf"];
+          output = ["text"];
+        };
+        cost = {
+          input = 1.03;
+          output = 5.17;
+          cache = {
+            read = 0.052;
+            write = 1.29;
+          };
+        };
+        limit = {
+          context = 1050000;
+          output = 128000;
+        };
+      };
+      "gpt-6.1-sol" = {
+        displayName = "GPT 6.1 Sol";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "pdf"];
+          output = ["text"];
+        };
+        cost = {
+          input = 2.07;
+          output = 10.34;
+          cache = {
+            read = 0.10;
+            write = 2.59;
+          };
+        };
+        limit = {
+          context = 1050000;
+          output = 128000;
+        };
+      };
+      "gpt-6.2-astra" = {
+        displayName = "GPT 6.2 Astra";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "pdf"];
+          output = ["text"];
+        };
+        cost = {
+          input = 8.28;
+          output = 41.38;
+          cache = {
+            read = 0.41;
+            write = 10.34;
+          };
+        };
+        limit = {
+          context = 1050000;
+          output = 128000;
+        };
+      };
+    };
   };
   nx-anthropic-bedrock = {
     sdk = "aisdk:@ai-sdk/amazon-bedrock";
