@@ -192,18 +192,6 @@
         api.url = "{file:${config.sops.secrets.nxAnthropicVertexBaseUrl.path}}";
         settings.accessToken = "{file:${config.sops.secrets.nxAnthropicVertexApiKey.path}}";
       };
-      nx-moonshot = opencode.presets.providers.nx-moonshot // {
-        api.url = "{file:${config.sops.secrets.nxMoonshotBaseUrl.path}}";
-        api.key = "{file:${config.sops.secrets.nxMoonshotApiKey.path}}";
-      };
-      nx-openai = opencode.presets.providers.nx-openai // {
-        api.url = "{file:${config.sops.secrets.nxOpenAiBaseUrl.path}}";
-        api.key = "{file:${config.sops.secrets.nxOpenAiApiKey.path}}";
-      };
-      nx-zhipu = opencode.presets.providers.nx-zhipu // {
-        api.url = "{file:${config.sops.secrets.nxZhipuBaseUrl.path}}";
-        api.key = "{file:${config.sops.secrets.nxZhipuApiKey.path}}";
-      };
       ollama = opencode.presets.providers.ollama;
     };
     mcp = {
@@ -298,7 +286,7 @@
     enable = true;
   };
 
-  vibe.enable = true;
+  vibe.enable = false;
 
   programs.bash = {
     enable = true;
