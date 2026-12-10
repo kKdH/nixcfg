@@ -227,18 +227,18 @@
     };
     rustRover = {
       enable = true;
-      version = "2026.3.1.1";
-      checksum = "fdc47941292bcda56ff6e1f165ae1f8bab70b3e34803d3a0e9ab144a15216ad6";
+      version = "2026.3.2";
+      checksum = "6ad687d620a489a6a7cded70f035811896796028e035a0559c23e730e9e1280c";
     };
     intellij = {
       enable = true;
-      version = "2026.3.0.1";
-      checksum = "def869cc0109273f5a144ac669c739029e9bd5178d137213b8d15298c0055858";
+      version = "2026.3.1";
+      checksum = "4c7d26bd9241e188f6a419c22d22ce08510fd0a769489573626987bed15ea4f5";
     };
     pycharm = {
       enable = true;
-      version = "2026.3.0.2";
-      checksum = "83f64231ac3032a4526a810aead197e87976e09558471bf9c940a1b8a6bab4bc";
+      version = "2026.3.1";
+      checksum = "7f752e01cb46f2d62849379ba297b59254defd13ed092ba038e30696c10a6fc4";
     };
   };
 
