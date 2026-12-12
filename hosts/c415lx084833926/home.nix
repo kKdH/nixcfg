@@ -226,6 +226,10 @@
     defaultVmOptions = {
       minMemory = 4096;
       maxMemory = 16384;
+      fileLimits = {
+        intellisense = 10000;
+        contentLoad = 25000;
+      };
       extraOptions = [
         "-Dide.browser.jcef.gpu.disable=true"
       ];

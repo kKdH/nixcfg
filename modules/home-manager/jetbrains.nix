@@ -3,6 +3,19 @@
 let
   cfg = config.jetbrains;
 
+  fileLimitsOptions = with lib.types; submodule {
+    options = {
+      intellisense = lib.mkOption {
+        type = nullOr ints.positive;
+        default = null;
+      };
+      contentLoad = lib.mkOption {
+        type = nullOr ints.positive;
+        default = null;
+      };
+    };
+  };
+
   mkVmOptions = { defaultAwtToolkit ? null }:
     with lib.types; submodule {
       options = {
@@ -17,6 +30,10 @@ let
         awtToolkit = lib.mkOption {
           type = nullOr (enum [ "wayland" "x11" ]);
           default = defaultAwtToolkit;
+        };
+        fileLimits = lib.mkOption {
+          type = nullOr fileLimitsOptions;
+          default = null;
         };
         extraOptions = lib.mkOption {
           type = listOf str;
@@ -47,9 +64,18 @@ let
   mergeVmOptions = { overrides, defaults }:
     let
       base = if defaults != null then defaults else { };
-      extra = if overrides != null then lib.filterAttrs (k: v: k != "extraOptions" && v != null) overrides else { };
+      extra = if overrides != null then lib.filterAttrs (k: v: k != "extraOptions" && k != "fileLimits" && v != null) overrides else { };
+      baseFileLimits = base.fileLimits or null;
+      overrideFileLimits = if overrides != null then (overrides.fileLimits or null) else null;
+      mergedFileLimits =
+        if baseFileLimits == null && overrideFileLimits == null then
+          null
+        else
+          (if baseFileLimits != null then baseFileLimits else { })
+          // (if overrideFileLimits != null then lib.filterAttrs (_: v: v != null) overrideFileLimits else { });
     in
     (base // extra) // {
+      fileLimits = mergedFileLimits;
       extraOptions = (base.extraOptions or [ ]) ++ (if overrides != null then overrides.extraOptions else [ ]);
     };
 
@@ -63,10 +89,15 @@ let
 
   renderVmOptions = options:
     let
+      fileLimits = options.fileLimits or null;
+      intellisense = if fileLimits != null then (fileLimits.intellisense or null) else null;
+      contentLoad = if fileLimits != null then (fileLimits.contentLoad or null) else null;
       lines =
         lib.optional ((options.minMemory or null) != null) "-Xms${toString options.minMemory}m"
         ++ lib.optional ((options.maxMemory or null) != null) "-Xmx${toString options.maxMemory}m"
         ++ lib.optional ((options.awtToolkit or null) != null) (renderToolkitOption options.awtToolkit)
+        ++ lib.optional (intellisense != null) "-Didea.max.intellisense.filesize=${toString intellisense}"
+        ++ lib.optional (contentLoad != null) "-Didea.max.content.load.filesize=${toString contentLoad}"
         ++ (options.extraOptions or [ ]);
     in
     if lines == [ ] then null else lib.concatStringsSep "\n" lines + "\n";
