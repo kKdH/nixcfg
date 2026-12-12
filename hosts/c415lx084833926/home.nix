@@ -151,8 +151,13 @@
 
   opencode = {
     enable = true;
-    skills = [ "caveman" ];
-    commands = [ "caveman" ];
+    commands = [
+      "caveman"
+      "grill-me"
+      "research"
+      "wait-what"
+    ];
+    skills = [ ];
     defaults = {
       agent = "plan";
       model = "mistral/zai-glm-5-3";

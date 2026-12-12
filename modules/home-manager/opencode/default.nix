@@ -7,7 +7,12 @@ let
   skillsConfigDir = "${configDir}/skills";
 
   availableSkills = [ "caveman" ];
-  availableCommands = [ "caveman" ];
+  availableCommands = [
+    "caveman"
+    "grill-me"
+    "research"
+    "wait-what"
+  ];
 
   selectedSkills = lib.intersectLists cfg.skills availableSkills;
   selectedCommands = lib.intersectLists cfg.commands availableCommands;
