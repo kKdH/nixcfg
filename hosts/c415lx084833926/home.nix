@@ -78,6 +78,7 @@
     kdePackages.kruler
     kdePackages.kdeconnect-kde
     kubectl
+    k9s
     virt-manager
     zellij
     spnavcfg
