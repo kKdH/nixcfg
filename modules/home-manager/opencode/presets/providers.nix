@@ -1,4 +1,58 @@
 {
+  google = {
+    sdk = "@opencode/ai/providers/google";
+    displayName = "Google";
+    models = {
+      "gemini-4-carbon" = {
+        displayName = "Gemini 4 Carbon";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 4.00;
+          output = 20.00;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };
+      "gemini-4-neon" = {
+        displayName = "Gemini 4 Neon";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 3.00;
+          output = 15.00;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };
+      "gemini-4-hydrogen" = {
+        displayName = "Gemini 4 Hydrogen";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video"];
+          output = ["text"];
+        };
+        cost = {
+          input = 1.50;
+          output = 7.50;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };
+    };
+  };
   mistral = {
     sdk = "aisdk:@ai-sdk/mistral";
     displayName = "Mistral AI";

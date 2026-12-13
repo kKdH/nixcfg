@@ -31,6 +31,8 @@
     defaultSopsFile = ../../secrets/secrets.yaml;
     age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
     secrets = {
+      googleApiKey = {};
+      googleBaseUrl = {};
       mistralApiKey = {};
       mistralBaseUrl = {};
       moonshotApiKey = {};
@@ -177,6 +179,10 @@
       codemate = opencode.presets.agents.codemate;
     };
     providers = {
+      google = opencode.presets.providers.google // {
+        api.url = "{file:${config.sops.secrets.googleBaseUrl.path}}";
+        api.key = "{file:${config.sops.secrets.googleApiKey.path}}";
+      };
       mistral = opencode.presets.providers.mistral // {
         api.url = "{file:${config.sops.secrets.mistralBaseUrl.path}}";
         api.key = "{file:${config.sops.secrets.mistralApiKey.path}}";
