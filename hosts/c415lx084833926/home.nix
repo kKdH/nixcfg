@@ -155,9 +155,13 @@
     enable = true;
     commands = [
       "caveman"
-      "grill-me"
+      "domain-modeling"
+      "grilling"
+      "handoff"
+      "implement"
       "research"
       "wait-what"
+      "writing-for-agents"
     ];
     skills = [ ];
     defaults = {

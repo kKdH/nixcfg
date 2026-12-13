@@ -9,9 +9,13 @@ let
   availableSkills = [ "caveman" ];
   availableCommands = [
     "caveman"
-    "grill-me"
+    "grilling"
+    "domain-modeling"
+    "handoff"
+    "implement"
     "research"
     "wait-what"
+    "writing-for-agents"
   ];
 
   selectedSkills = lib.intersectLists cfg.skills availableSkills;
