@@ -164,7 +164,10 @@
       "wait-what"
       "writing-for-agents"
     ];
-    skills = [ ];
+    skills = [
+      "journal"
+      "todos"
+    ];
     defaults = {
       agent = "plan";
       model = "mistral/zai-glm-5-3";

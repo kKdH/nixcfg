@@ -6,11 +6,15 @@ let
   commandsConfigDir = "${configDir}/commands";
   skillsConfigDir = "${configDir}/skills";
 
-  availableSkills = [ "caveman" ];
+  availableSkills = [
+    "caveman"
+    "journal"
+    "todos"
+  ];
   availableCommands = [
     "caveman"
-    "grilling"
     "domain-modeling"
+    "grilling"
     "handoff"
     "implement"
     "research"
