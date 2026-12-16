@@ -6,23 +6,16 @@ let
   commandsConfigDir = "${configDir}/commands";
   skillsConfigDir = "${configDir}/skills";
 
-  availableSkills = [
-    "caveman"
-    "journal"
-    "todos"
-  ];
-  availableCommands = [
-    "caveman"
-    "domain-modeling"
-    "grilling"
-    "handoff"
-    "implement"
-    "research"
-    "retro"
-    "wait-what"
-    "wrap-up"
-    "writing-for-agents"
-  ];
+  availableSkills = lib.attrNames (
+    lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./skills)
+  );
+  availableCommands = map (lib.removeSuffix ".md") (
+    lib.attrNames (
+      lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".md" name) (
+        builtins.readDir ./commands
+      )
+    )
+  );
 
   selectedSkills = lib.intersectLists cfg.skills availableSkills;
   selectedCommands = lib.intersectLists cfg.commands availableCommands;
