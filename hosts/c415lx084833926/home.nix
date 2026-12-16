@@ -161,7 +161,9 @@
       "handoff"
       "implement"
       "research"
+      "retro"
       "wait-what"
+      "wrap-up"
       "writing-for-agents"
     ];
     skills = [
