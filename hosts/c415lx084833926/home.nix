@@ -230,8 +230,8 @@
     };
     rustRover = {
       enable = true;
-      version = "2026.3.2";
-      checksum = "6ad687d620a489a6a7cded70f035811896796028e035a0559c23e730e9e1280c";
+      version = "2026.3.3";
+      checksum = "58d2f7339fcdf15d5a3fe46419364aadf7812e951a7b8822cca047b36efc0792";
     };
     intellij = {
       enable = true;
@@ -240,8 +240,8 @@
     };
     pycharm = {
       enable = true;
-      version = "2026.3.1";
-      checksum = "7f752e01cb46f2d62849379ba297b59254defd13ed092ba038e30696c10a6fc4";
+      version = "2026.3.2";
+      checksum = "966ab369e6426ec9e25c05586b3e85e306ee0281bf9e3b842fecd1a261594ffb";
     };
   };
 
