@@ -8,6 +8,9 @@
   agents ? {},
   providers ? {},
   mcp ? {},
+  plugins ? [],
+  restrictProviders ? true,
+  policies ? [],
   ...
 }:
 let
@@ -67,7 +70,16 @@ let
       ) provider.models;
     }) providers;
 
-  ocEnabledProviders = builtins.attrNames providers;
+  ocProviderPolicies = lib.optionals restrictProviders (
+    [ { action = "provider.use"; resource = "*"; effect = "deny"; } ]
+    ++ map (name: {
+      action = "provider.use";
+      resource = name;
+      effect = "allow";
+    }) (builtins.attrNames providers)
+  );
+
+  ocPolicies = ocProviderPolicies ++ policies;
 
   ocMcp = {
     servers = {
@@ -92,11 +104,10 @@ let
     "$schema" = "https://opencode.ai/config.json";
     autoshare = autoshare;
     autoupdate = autoupdate;
-    disabled_providers = [];
-    enabled_providers = ocEnabledProviders;
     agents = ocAgents;
     providers = ocProviders;
-    plugins = [];
+    plugins = plugins;
+    policies = ocPolicies;
     mcp = ocMcp;
     permissions = ocPermissions;
   } // lib.optionalAttrs ((defaults.agent or null) != null) {

@@ -246,6 +246,14 @@ let
     defaults = cfg.defaults;
     providers = cfg.providers;
     mcp = cfg.mcp;
+    plugins = [
+      "-opencode.provider.ollama"
+      "-opencode.provider.lmstudio"
+      "-opencode.provider.vllm"
+      "-opencode.models.dev"
+    ];
+    restrictProviders = true;
+    policies = [];
   };
 in
 {

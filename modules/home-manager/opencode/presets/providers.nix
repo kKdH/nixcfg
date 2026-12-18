@@ -57,31 +57,36 @@
     sdk = "aisdk:@ai-sdk/mistral";
     displayName = "Mistral AI";
     models = {
-      "mistral-small-latest" = {
-        displayName = "Mistral Small";
+      "mistral-5-0-flash" = {
+        displayName = "Mistral 5 Flash";
         capabilities = {
           tools = true;
           input = [ "text" "image" ];
           output = [ "text" ];
         };
         cost = {
-          input = 0.1275;
-          output = 0.51;
+          input = 0.21;
+          output = 0.60;
         };
         limit = {
-          context = 256000;
+          context = 1048576;
+          output = 256000;
         };
       };
-     "mistral-large-latest" = {
-        displayName = "Mistral Large";
+      "deepseek-v4-1-flash-1017" = {
+        displayName = "DeepSeek V4.1 Flash";
         capabilities = {
           tools = true;
           input = [ "text" "image" ];
           output = [ "text" ];
         };
         cost = {
-          input = 0.595;
-          output = 1.785;
+          input = 0.30;
+          output = 1.20;
+        };
+        limit = {
+          context = 1048576;
+          output = 128000;
         };
       };
       "zai-glm-5-3" = {
@@ -92,12 +97,12 @@
           output = [ "text" ];
         };
         cost = {
-          input = 1.19;
-          output = 3.74;
+          input = 1.40;
+          output = 4.40;
         };
         limit = {
-          context = 1050000;
-          output = 128000;
+          context = 1048576;
+          output = 131072;
         };
       };
     };
@@ -621,6 +626,7 @@
     };
   };
   ollama = {
+    sdk = "@opencode/ai/providers/openai-compatible";
     displayName = "Ollama (local)";
     api.url = "http://localhost:11434/v1";
     models = {
