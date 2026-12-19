@@ -35,8 +35,8 @@
           output = 65536;
         };
       };
-      "gemini-4-hydrogen" = {
-        displayName = "Gemini 4 Hydrogen";
+      "gemini-helium" = {
+        displayName = "Gemini Helium";
         capabilities = {
           tools = true;
           input = ["text" "image" "audio" "video"];
@@ -170,6 +170,22 @@
     settings = {
     };
     models = {
+      "gemini-4-carbon" = {
+        displayName = "Gemini 4 Carbon";
+        capabilities = {
+          tools = true;
+          input = ["text" "image" "audio" "video" "pdf"];
+          output = ["text"];
+        };
+        cost = {
+          input = 3.79;
+          output = 18.97;
+        };
+        limit = {
+          context = 1048576;
+          output = 65536;
+        };
+      };
       "gemini-4-argon" = {
         displayName = "Gemini 4 Argon";
         capabilities = {
@@ -295,6 +311,22 @@
         };
         limit = {
           context = 1050000;
+          output = 128000;
+        };
+      };
+      "zai.glm-5.4" = {
+        displayName = "GLM 5.4";
+        capabilities = {
+          tools = true;
+          input = ["text" "image"];
+          output = ["text"];
+        };
+        cost = {
+          input = 1.21;
+          output = 3.79;
+        };
+        limit = {
+          context = 872000;
           output = 128000;
         };
       };
