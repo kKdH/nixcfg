@@ -1,3 +1,17 @@
+let
+  mkEffortVariants = f: map (id: { inherit id; } // f id);
+
+  googleThinkingVariants = mkEffortVariants (effort: {
+    settings.thinkingConfig = {
+      includeThoughts = true;
+      thinkingLevel = effort;
+    };
+  });
+
+  mistralEffortVariants = mkEffortVariants (effort: {
+    settings.reasoningEffort = effort;
+  });
+in
 {
   google = {
     sdk = "@opencode/ai/providers/google";
@@ -7,7 +21,7 @@
         displayName = "Gemini 4 Carbon";
         capabilities = {
           tools = true;
-          input = ["text" "image" "audio" "video"];
+          input = ["text" "image" "audio" "video" "pdf"];
           output = ["text"];
         };
         cost = {
@@ -18,6 +32,7 @@
           context = 1048576;
           output = 65536;
         };
+        variants = googleThinkingVariants [ "low" "medium" "high" ];
       };
       "gemini-4-neon" = {
         displayName = "Gemini 4 Neon";
@@ -34,6 +49,7 @@
           context = 1048576;
           output = 65536;
         };
+        variants = googleThinkingVariants [ "low" "medium" "high" "xhigh" ];
       };
       "gemini-helium" = {
         displayName = "Gemini Helium";
@@ -50,6 +66,7 @@
           context = 1048576;
           output = 65536;
         };
+        variants = googleThinkingVariants [ "minimal" "low" "medium" "high" "xhigh" ];
       };
     };
   };
@@ -72,6 +89,7 @@
           context = 1048576;
           output = 256000;
         };
+        variants = mistralEffortVariants [ "low" "high" "max" ];
       };
       "deepseek-v4-1-flash-1017" = {
         displayName = "DeepSeek V4.1 Flash";
@@ -88,6 +106,7 @@
           context = 1048576;
           output = 128000;
         };
+        variants = mistralEffortVariants [ "none" "low" "high" "xhigh" "max" ];
       };
       "zai-glm-5-3" = {
         displayName = "GLM 5.3";
@@ -104,6 +123,7 @@
           context = 1048576;
           output = 131072;
         };
+        variants = mistralEffortVariants [ "low" "high" "max" ];
       };
     };
   };

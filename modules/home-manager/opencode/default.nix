@@ -155,6 +155,10 @@ let
         type = lib.types.nullOr providerModelLimitsOptions;
         default = null;
       };
+      variants = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf providerModelVariantOptions);
+        default = null;
+      };
     };
   };
 
@@ -171,6 +175,64 @@ let
       output = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [];
+      };
+      reasoning = lib.mkOption {
+        type = lib.types.nullOr providerModelReasoningOptions;
+        default = null;
+      };
+    };
+  };
+
+  providerModelReasoningOptions = lib.types.submodule {
+    options = {
+      supported = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+      };
+      toggle = lib.mkOption {
+        type = lib.types.nullOr lib.types.bool;
+        default = null;
+      };
+      effort = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+      };
+      budget = lib.mkOption {
+        type = lib.types.nullOr providerModelReasoningBudgetOptions;
+        default = null;
+      };
+    };
+  };
+
+  providerModelReasoningBudgetOptions = lib.types.submodule {
+    options = {
+      min = lib.mkOption {
+        type = lib.types.nullOr lib.types.ints.unsigned;
+        default = null;
+      };
+      max = lib.mkOption {
+        type = lib.types.nullOr lib.types.ints.unsigned;
+        default = null;
+      };
+    };
+  };
+
+  providerModelVariantOptions = lib.types.submodule {
+    options = {
+      id = lib.mkOption {
+        type = lib.types.str;
+      };
+      settings = lib.mkOption {
+        type = lib.types.nullOr lib.types.attrs;
+        default = null;
+      };
+      headers = lib.mkOption {
+        type = lib.types.nullOr (lib.types.attrsOf lib.types.str);
+        default = null;
+      };
+      body = lib.mkOption {
+        type = lib.types.nullOr lib.types.attrs;
+        default = null;
       };
     };
   };

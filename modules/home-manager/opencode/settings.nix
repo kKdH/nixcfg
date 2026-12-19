@@ -38,6 +38,34 @@ let
     }
   ) agents;
 
+  normalizeCapabilities = capabilities:
+    {
+      inherit (capabilities) tools input output;
+    } // lib.optionalAttrs (capabilities.reasoning != null) (
+      let
+        reasoning = capabilities.reasoning;
+        budget = lib.optionalAttrs (reasoning.budget != null) (
+          lib.filterAttrs (_: v: v != null) {
+            inherit (reasoning.budget) min max;
+          }
+        );
+      in {
+        reasoning = {
+          inherit (reasoning) supported;
+        }
+        // lib.optionalAttrs (reasoning.toggle != null) { inherit (reasoning) toggle; }
+        // lib.optionalAttrs (reasoning.effort != null) { inherit (reasoning) effort; }
+        // lib.optionalAttrs (budget != {}) { inherit budget; };
+      }
+    );
+
+  normalizeVariant = variant:
+    {
+      id = variant.id;
+    } // lib.filterAttrs (_: v: v != null) {
+      inherit (variant) settings headers body;
+    };
+
   ocProviders = builtins.mapAttrs (name: provider:
     { name = provider.displayName; }
     // lib.optionalAttrs (provider.sdk != null) {
@@ -54,7 +82,7 @@ let
           name = model.displayName;
         }
         // lib.optionalAttrs (model.capabilities != null) {
-          capabilities = model.capabilities;
+          capabilities = normalizeCapabilities model.capabilities;
         }
         // lib.optionalAttrs (model.cost != null) {
           cost = {
@@ -66,6 +94,9 @@ let
         }
         // lib.optionalAttrs (model.limit != null) {
           limit = model.limit;
+        }
+        // lib.optionalAttrs (model.variants != null) {
+          variants = map normalizeVariant model.variants;
         }
       ) provider.models;
     }) providers;
