@@ -159,20 +159,15 @@
     defaults = {
       agent = "plan";
       model = "mistral/zai-glm-5-3";
-      small_model = "mistral/mistral-medium-latest";
+      small_model = "mistral/mistral-5-0-flash";
     };
     agents = {
       build = opencode.presets.agents.build // {
         tools = opencode.presets.tools.github;
       };
-      debug = opencode.presets.agents.debug;
       plan = opencode.presets.agents.plan // {
         tools = opencode.presets.tools.github;
       };
-      teach = opencode.presets.agents.teach;
-      brainstorm = opencode.presets.agents.brainstorm;
-      proofread = opencode.presets.agents.proofread;
-      codemate = opencode.presets.agents.codemate;
     };
     providers = {
       google = opencode.presets.providers.google // {
