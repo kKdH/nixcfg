@@ -48,7 +48,7 @@
     }:
     let
       system = "x86_64-linux";
-      opencode = import ./modules/home-manager/opencode/presets;
+      opencode = import ./modules/hm/opencode/presets;
     in
     {
       #
@@ -78,7 +78,7 @@
               sharedModules = [
                 sops-nix.homeManagerModules.sops
                 plasma-manager.homeModules.plasma-manager
-                ./modules/home-manager
+                ./modules/hm
               ];
             };
           }
@@ -108,7 +108,7 @@
               sharedModules = [
                 sops-nix.homeManagerModules.sops
                 plasma-manager.homeModules.plasma-manager
-                ./modules/home-manager
+                ./modules/hm
               ];
             };
           }
