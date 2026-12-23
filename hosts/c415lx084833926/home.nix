@@ -250,6 +250,8 @@
     userEmail = "elmar.schug@jayware.org";
   };
 
+  gitcomet.enable = true;
+
   helix.enable = true;
 
   litellm = {

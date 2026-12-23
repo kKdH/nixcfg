@@ -8,6 +8,7 @@
     ./firefox
     ./freecad
     ./git.nix
+    ./gitcomet.nix
     ./helix.nix
     ./herdr
     ./jetbrains.nix
