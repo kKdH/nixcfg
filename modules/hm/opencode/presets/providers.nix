@@ -11,6 +11,10 @@ let
   mistralEffortVariants = mkEffortVariants (effort: {
     settings.reasoningEffort = effort;
   });
+
+  aigwEffortVariants = mkEffortVariants (effort: {
+    settings.reasoningEffort = effort;
+  });
 in
 {
   google = {
@@ -205,6 +209,7 @@ in
           context = 1048576;
           output = 65536;
         };
+        variants = aigwEffortVariants [ "low" "medium" "high" ];
       };
       "gemini-4-argon" = {
         displayName = "Gemini 4 Argon";
@@ -221,6 +226,7 @@ in
           context = 1048576;
           output = 65536;
         };
+        variants = aigwEffortVariants [ "low" "medium" "high" ];
       };
       "gemini-4-neon" = {
         displayName = "Gemini 4 Neon";
@@ -237,6 +243,7 @@ in
           context = 1048576;
           output = 65536;
         };
+        variants = aigwEffortVariants [ "low" "medium" "high" "xhigh" ];
       };
       "gemini-4-hydrogen" = {
         displayName = "Gemini 4 Hydrogen";
@@ -253,6 +260,7 @@ in
           context = 1048576;
           output = 65536;
         };
+        variants = aigwEffortVariants [ "low" "medium" "high" "xhigh" ];
       };
       "gpt-6-luna" = {
         displayName = "GPT 6 Luna";
