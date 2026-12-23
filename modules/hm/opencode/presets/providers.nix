@@ -189,7 +189,7 @@ in
     };
   };
   aigw = {
-    sdk = "aisdk:@ai-sdk/openai-compatible";
+    sdk = "@opencode/ai/providers/openai-compatible";
     displayName = "AI Gateway";
     settings = {
     };

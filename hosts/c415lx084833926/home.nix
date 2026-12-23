@@ -190,7 +190,7 @@
     };
     mcp = {
       github = {
-        enable = true;
+        enable = false;
         pat = "{file:${config.sops.secrets.ghMcpToken.path}}";
       };
     };
